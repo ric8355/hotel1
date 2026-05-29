@@ -1,0 +1,156 @@
+<html>
+  <body style="margin: 0; font-family: Arial;">
+    
+    <!-- Главный экран -->
+    <div style="
+      background-image: url('hotel.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      text-align: center;
+    ">
+      <div style="
+        background-color: rgba(0, 0, 0, 0.5);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      ">
+        <h1 style="color: white; font-size: 60px; text-shadow: 2px 2px 5px black; margin-bottom: 10px;">🏨 Paradise Hotel</h1>
+        <p style="color: #f0f0f0; font-size: 28px; text-shadow: 1px 1px 5px black; margin-bottom: 40px;">Добро пожаловать в райский отдых</p>
+        <button onclick="document.getElementById('booking').scrollIntoView({behavior: 'smooth'})" style="
+          background-color: orange; 
+          color: white; 
+          padding: 18px 50px; 
+          font-size: 24px; 
+          border: none; 
+          border-radius: 40px; 
+          font-weight: bold;
+          cursor: pointer;
+          box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        ">
+          Забронировать номер
+        </button>
+      </div>
+    </div>
+
+    <!-- Заголовок галереи -->
+    <div style="text-align: center; padding: 50px 0 30px 0;">
+      <h2 style="font-size: 40px; color: #333;">Наши номера</h2>
+      <p style="font-size: 18px; color: #777;">Выберите идеальный вариант для вашего отдыха</p>
+    </div>
+
+    <!-- Галерея номеров -->
+    <div style="display: flex; justify-content: center; gap: 30px; padding: 0 50px 30px 50px; flex-wrap: wrap;">
+      <div style="width: 300px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); overflow: hidden; background: white;">
+        <img src="room1.jpg" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin: 0 0 10px 0;">Стандарт</h3>
+          <p style="color: #666; margin: 0 0 15px 0;">Уютный номер с видом на сад</p>
+          <p style="color: #e67e22; font-weight: bold;">5 000 ₽ / ночь</p>
+        </div>
+      </div>
+      <div style="width: 300px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); overflow: hidden; background: white;">
+        <img src="room2.jpg" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin: 0 0 10px 0;">Люкс</h3>
+          <p style="color: #666; margin: 0 0 15px 0;">Просторный номер с видом на море</p>
+          <p style="color: #e67e22; font-weight: bold;">12 000 ₽ / ночь</p>
+        </div>
+      </div>
+      <div style="width: 300px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); overflow: hidden; background: white;">
+        <img src="room3.jpg" style="width: 100%; height: 200px; object-fit: cover;">
+        <div style="padding: 20px;">
+          <h3 style="margin: 0 0 10px 0;">Президентский</h3>
+          <p style="color: #666; margin: 0 0 15px 0;">Две спальни, джакузи и терраса</p>
+          <p style="color: #e67e22; font-weight: bold;">25 000 ₽ / ночь</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Форма бронирования -->
+    <div id="booking" style="background-color: #f8f9fa; padding: 60px 20px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 style="font-size: 40px; color: #333;">Забронировать номер</h2>
+        <p style="font-size: 18px; color: #777;">Заполните форму, и мы свяжемся с вами в течение часа</p>
+      </div>
+      
+      <form id="booking_form" action="https://api.staticforms.xyz/submit" method="post" style="max-width: 500px; margin: 0 auto; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+        <input type="hidden" name="accessKey" value="sf_2ff6c3fa66be2f4191dfee27">
+        <input type="hidden" name="subject" value="Заявка с Paradise Hotel">
+        <input type="hidden" name="redirectTo" value="">
+        
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold;">Имя</label>
+          <input type="text" name="$Имя" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold;">Телефон</label>
+          <input type="tel" name="$Телефон" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold;">Email</label>
+          <input type="email" name="$Email" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box;">
+        </div>
+        <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+          <div style="flex: 1;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Заезд</label>
+            <input type="date" name="$Заезд" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+          </div>
+          <div style="flex: 1;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Выезд</label>
+            <input type="date" name="$Выезд" required style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box;">
+          </div>
+        </div>
+        <div style="margin-bottom: 30px;">
+          <label style="display: block; margin-bottom: 5px; font-weight: bold;">Тип номера</label>
+          <select name="$Номер" style="width: 100%; padding: 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; box-sizing: border-box; background: white;">
+            <option>Стандарт — 5 000 ₽ / ночь</option>
+            <option>Люкс — 12 000 ₽ / ночь</option>
+            <option>Президентский — 25 000 ₽ / ночь</option>
+          </select>
+        </div>
+        <button type="submit" style="width: 100%; padding: 16px; background-color: orange; color: white; border: none; border-radius: 40px; font-size: 18px; font-weight: bold; cursor: pointer;">Отправить заявку</button>
+      </form>
+
+      <div id="success_msg" style="display: none; max-width: 500px; margin: 0 auto; background: white; padding: 60px 40px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); text-align: center;">
+        <div style="font-size: 70px;">✅</div>
+        <h2>Спасибо за заявку!</h2>
+        <p style="color: #777;">Мы свяжемся с вами в ближайшее время</p>
+      </div>
+    </div>
+
+    <!-- Подвал -->
+    <div style="background-color: #2c3e50; color: white; text-align: center; padding: 40px 20px;">
+      <p>📍 Адрес: ул. Приморская, д. 1, г. Сочи</p>
+      <p>📞 Телефон: +7 (999) 123-45-67</p>
+      <p style="color: #aaa;">© 2024 Paradise Hotel</p>
+    </div>
+
+    <script>
+    document.getElementById('booking_form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var form = this;
+      var data = new FormData(form);
+      data.set('redirectTo', window.location.href);
+      
+      fetch(form.action, {
+        method: 'POST',
+        body: data
+      })
+      .then(function() {
+        form.style.display = 'none';
+        document.getElementById('success_msg').style.display = 'block';
+      })
+      .catch(function() {
+        alert('Спасибо! Заявка принята.');
+        form.style.display = 'none';
+        document.getElementById('success_msg').style.display = 'block';
+      });
+    });
+    </script>
+
+  </body>
+</html>
